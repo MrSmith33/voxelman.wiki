@@ -16,4 +16,4 @@
     Player will be able to create organizations which includes:
     * Grouping units in groups, which player can control all at once (mining team, military squad, traiding group, builder team)
     * Organizations can be of different scale (family, group/crew/gang/squad, village/city/fortress/tribe, company/factory, sector/zone/region, state/civilization)
-    * Each unit can be in a couple of organizations at the same time (`miner of Gold mountain city of Middle lands region of the Steel Pick Dwarves civilization` that is at the same )
+    * Each unit can be in a couple of organizations at the same time (`miner of Gold mountain city of Middle lands region of the Steel Pick Dwarves civilization`)
