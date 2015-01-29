@@ -8,3 +8,4 @@
 
     Such system MAY include:
     * choosing a way this path can used for: self-transportation, item-transportation, military reasons, only when certain conditions are met (fire, siege, escape).
+    * security requirements: person may need to have a specific document/key/be allowed inside some security zone etc.
