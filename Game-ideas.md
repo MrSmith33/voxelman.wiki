@@ -17,3 +17,6 @@
     * Grouping units in groups, which player can control all at once (mining team, military squad, traiding group, builder team)
     * Organizations can be of different scale (family, group/crew/gang/squad, village/city/fortress/tribe, company/factory, sector/zone/region, state/civilization)
     * Each unit can be in a couple of organizations at the same time (`miner of Gold mountain city of Middle lands region of the Steel Pick Dwarves civilization`)
+
+    This way player can choose who will be executing certain task using hierarchical selection.
+    When playing with other players in a team, one can delegate/grant control of any subject organization to other players.
