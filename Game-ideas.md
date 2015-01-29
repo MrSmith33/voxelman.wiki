@@ -7,6 +7,13 @@
     This a way for player to guide game to allow complex transporation systems.
 
     Such system MAY include:
-    * choosing a way this path can used for: self-transportation, item-transportation, military reasons, only when certain conditions are met (fire, siege, escape).
-    * security requirements: person may need to have a specific document/key/be allowed inside some security zone etc.
+    * choosing a way this path can used for: self-transportation, item-transportation, military reasons, only when certain conditions are met (`fire, siege, escape`)
+    * security requirements: person may need to have a specific document/key/be allowed inside some security zone etc
+
+
 1. Organization system
+
+    Player will be able to create organizations which includes:
+    * Grouping units in groups, which player can control all at once (mining team, military squad, traiding group, builder team)
+    * Organizations can be of different scale (family, group/crew/gang/squad, village/city/fortress/tribe, company/factory, sector/zone/region, state/civilization)
+    * Each unit can be in a couple of organizations at the same time (`miner of Gold mountain city of Middle lands region of the Steel Pick Dwarves civilization` that is at the same )
