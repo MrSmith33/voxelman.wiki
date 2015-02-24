@@ -25,6 +25,7 @@ General chunk update process:
       Calculates affected chunks and adds them to `chunksToMesh` queue
 
     1. meshChunks<br>
+      Only chunks which neighbours has no unapplied changes can be meshed.
       Sends chunks from `chunksToMesh` queue to mesh worker and moves them to `dirtyChunks` queue. Increments `numDirtyChunksPending` by 1 for each chunk sent to be meshed.
 
     1. processDirtyChunks<br>
