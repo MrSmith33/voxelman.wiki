@@ -13,7 +13,7 @@ General chunk update process:
 1. **chunkMan**.update
   1. **chunkMeshMan**.update
     1. receive mesh results from mesh workers.
-       Calls `onMeshLoaded` with received data. If chunk.`isDirty` then mesh is added to **chunk**'s `newMeshData` variable and `isDirty` flag is unset. `numDirtyChunksProcessed` is incremented.
+       Calls `onMeshLoaded` with received data. If chunk.`isDirty` then mesh is added to **chunk**'s `newMeshData` variable and `isDirty` flag is unset. `numDirtyChunksPending` is decremented.
 
     1. startMeshUpdateCycle<br>
       Checks if there is any chunks that have changes.
@@ -25,10 +25,10 @@ General chunk update process:
       Calculates affected chunks and adds them to `chunksToMesh` queue
 
     1. meshChunks<br>
-      Sends chunks from `chunksToMesh` queue to mesh worker and moves them to `dirtyChunks` queue
+      Sends chunks from `chunksToMesh` queue to mesh worker and moves them to `dirtyChunks` queue. Increments `numDirtyChunksPending` by 1 for each chunk sent to be meshed.
 
     1. processDirtyChunks<br>
-      When all queues except `dirtyChunks` are empty and `numDirtyChunksProcessed >= dirtyChunks.length` it swaps all the meshes. `>=` is needed because on previous stages some chunks may be deleted if they go out of visible area.
+      When all queues except `dirtyChunks` are empty and `numDirtyChunksPending == 0` it swaps all the meshes.
 
 1. chunkMan.processRemoveQueue<br>
   removes all chunks that are in removeQueue and are not used anymore.
