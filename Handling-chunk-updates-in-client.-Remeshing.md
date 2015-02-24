@@ -10,17 +10,25 @@ General chunk update process:
   Can add chunks to remove queue if they are out of bounds of client view distance.
 1. Connection update<br>
   Here new chunk data and chunk updates can be received. Those are processed in onChunkLoaded and onChunkChanged methods of chunkMan which calls same methods in ChunkMeshMan. onChunkLoaded on already loaded chunk is threated as full chunk update.
-1. chunkMan.update
-  1. chunkMeshMan.update
+1. **chunkMan**.update
+  1. **chunkMeshMan**.update
     1. receive mesh results from mesh workers.
-       Calls onMeshLoaded with received data. If chunk is dirty then mesh is added to chunk's newMeshData variable and isDirty flag is unset. numDirtyChunksProcessed is incremented.
+       Calls `onMeshLoaded` with received data. If chunk.`isDirty` then mesh is added to **chunk**'s `newMeshData` variable and `isDirty` flag is unset. `numDirtyChunksProcessed` is incremented.
+
     1. startMeshUpdateCycle<br>
       Checks if there is any chunks that have changes.
-      Starts new mesh update cycle if previous one was completed.
-      Adds changed chunks to changedChunks queue on new cycle start
+      Starts new mesh update cycle if previous one was completed and there are changes.
+      Adds changed chunks to `changedChunks` queue on new cycle start.
+
     1. applyChunkChanges<br>
       Applies changes to chunks
-      Calculates affected chunks and adds them to chunksToMesh queue
+      Calculates affected chunks and adds them to `chunksToMesh` queue
+
     1. meshChunks<br>
-      Sends chunks from chunksToMesh queue to mesh worker and moves them to dirtyChunks queue
+      Sends chunks from `chunksToMesh` queue to mesh worker and moves them to `dirtyChunks` queue
+
     1. processDirtyChunks<br>
+      When all queues except `dirtyChunks` are empty and `numDirtyChunksProcessed >= dirtyChunks.length` it swaps all the meshes. `>=` is needed because on previous stages some chunks may be deleted if they go out of visible area.
+
+1. chunkMan.processRemoveQueue<br>
+  removes all chunks that are in removeQueue and are not used anymore.
