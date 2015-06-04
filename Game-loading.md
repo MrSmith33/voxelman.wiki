@@ -29,6 +29,7 @@ ResourceManagerRegistry
 IResourceManager
 	string name() @property
 	string semver() @property
+	void preInit()
 	void init(IResourceManagerRegistry resmanRegistry)
 	void loadResources()
 	void postInit()
