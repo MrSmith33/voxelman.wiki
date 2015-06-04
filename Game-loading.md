@@ -8,14 +8,14 @@ IResourceManager
 PluginManager
 	void registerPlugin(IPlugin pluginInstance)
 	IPlugin findPlugin(string pluginName)
-	void loadResources(IResourceManagerRegistry resmanRegistry)
+	void registerResources(IResourceManagerRegistry resmanRegistry)
 	void initPlugins()
 	IPlugin findPlugin(IPlugin requester, string pluginName)
 
 IPlugin
 	string name() @property
 	string semver() @property
-	void loadResources(IResourceManagerRegistry resmanRegistry)
+	void registerResources(IResourceManagerRegistry resmanRegistry)
 	void preInit()
 	void init(IPluginManager pluginman)
 	void postInit()
@@ -31,6 +31,7 @@ IResourceManager
 	string semver() @property
 	void init(IResourceManagerRegistry resmanRegistry)
 	void loadResources()
+	void postInit()
 
 Loading:
 	ResourceManagerRegistry resmanRegistry;
@@ -44,8 +45,9 @@ Loading:
 	pluginManager.registerPlugin(new Plugin2);
 
 	resmanRegistry.initResourceManagers();
-	pluginManager.loadResources(resmanRegistry);
+	pluginManager.registerResources(resmanRegistry);
 	resmanRegistry.loadResources();
+	resmanRegistry.postInit();
 	pluginManager.initPlugins();
 
 PluginManager.initPlugins()
