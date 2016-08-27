@@ -1,3 +1,4 @@
+# Outdated
 General chunk update process:
 
 1. chunkMan.updateObserverPosition<br>
